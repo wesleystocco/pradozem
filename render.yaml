@@ -1,0 +1,23 @@
+# Publicação no Render. As chaves marcadas com sync: false são preenchidas no painel do Render, nunca aqui.
+services:
+  - type: web
+    name: pradozem
+    runtime: node
+    region: virginia
+    plan: free
+    buildCommand: npm ci --include=dev && npm run build
+    startCommand: npm start
+    healthCheckPath: /api/saude
+    envVars:
+      - key: NODE_VERSION
+        value: 22
+      - key: NODE_ENV
+        value: production
+      - key: PROXY
+        value: 1
+      - key: DATABASE_URL
+        sync: false
+      - key: ADMIN_EMAIL
+        sync: false
+      - key: ADMIN_SENHA
+        sync: false

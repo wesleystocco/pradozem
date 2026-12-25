@@ -1,0 +1,7 @@
+node_modules
+dist
+dist-demo
+/dados/
+.env
+entrega/
+*.tsbuildinfo
