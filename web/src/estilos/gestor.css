@@ -2010,3 +2010,9 @@
     font-size: 12.5px;
   }
 }
+.c-tit {
+  flex-wrap: wrap;
+}
+.c-tit dd {
+  white-space: nowrap;
+}
