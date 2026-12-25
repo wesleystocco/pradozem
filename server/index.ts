@@ -8,6 +8,7 @@ import { compress } from 'hono/compress'
 import { secureHeaders } from 'hono/secure-headers'
 import { criarApp, criarUsuario, limparVencidos, semear } from './app.ts'
 import { criarAviso } from './avisar.ts'
+import { type Banco, BancoMemoria } from './banco.ts'
 import { BancoPostgres } from './postgres.ts'
 
 const e = process.env,
@@ -17,7 +18,7 @@ const e = process.env,
   publico = e.PUBLICO === '1',
   /** Sem DATABASE_URL nem DADOS, o disco do servidor some a cada publicação. */
   semBanco = producao && !e.DATABASE_URL && !e.DADOS,
-  banco = await BancoPostgres.abrir(e.DATABASE_URL, semBanco ? 'memory://' : undefined)
+  banco: Banco = semBanco ? new BancoMemoria() : await BancoPostgres.abrir()
 if (semBanco) console.warn('Sem DATABASE_URL: o site abre, mas painel e envios ficam fechados.')
 
 await semear(banco)
@@ -86,5 +87,5 @@ const s = serve({ fetch: app.fetch, port: porta }, i => console.log(`Pradozem em
 for (const sinal of ['SIGINT', 'SIGTERM'] as const)
   process.on(sinal, () => {
     s.close()
-    void banco.fechar().then(() => process.exit(0))
+    void Promise.resolve(banco instanceof BancoPostgres && banco.fechar()).then(() => process.exit(0))
   })

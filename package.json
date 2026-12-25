@@ -8,9 +8,9 @@
   },
   "scripts": {
     "dev": "concurrently -k -n servidor,tela -c green,yellow \"tsx watch --env-file-if-exists=.env server/index.ts\" \"vite\"",
-    "build": "vite build && vite build --ssr src/ssr.tsx --outDir ../dist/ssr && tsx scripts/prerender.ts",
+    "build": "vite build && vite build --ssr src/ssr.tsx --outDir ../dist/ssr && tsx scripts/prerender.ts && vite build --config vite.servidor.ts",
     "build:demo": "vite build --mode demo && tsx scripts/demo.ts",
-    "start": "tsx --env-file-if-exists=.env server/index.ts",
+    "start": "node --env-file-if-exists=.env dist/servidor/index.js",
     "teste": "vitest run",
     "tipos": "tsc -p ."
   },
